@@ -4,18 +4,19 @@
 [![rank](https://make.fun/badge/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/vivekanope123/spreadsheet-duplicate-finder/rank.svg)](https://make.fun/bounty/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684)
 [![reward](https://make.fun/badge/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684/vivekanope123/spreadsheet-duplicate-finder/reward.svg)](https://make.fun/bounty/u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-one-spreadsheet-formula-that-saves-an-hour-9432c684)
 
-One formula that flags duplicate payments before they leave the account. The entry text, 878 of at most 1000 characters:
+One formula that flags duplicate payments before they leave the account. The entry text, 857 of at most 1000 characters:
 
-> Find duplicate payments before you pay them twice. Paste in Sheets or Excel 365:
+> Find duplicate payments before you pay them twice.
+Formula (paste into Sheets or Excel 365; A invoice, B supplier, C amount):
 =FILTER(A2:C100,(A2:A100<>"")*(COUNTIFS(A2:A100,A2:A100,C2:C100,C2:C100)>1))
-Columns: A invoice, B supplier, C amount. Example:
+Example:
 INV-1042 | Acme | 480
 INV-1043 | Beta | 120
 INV-1042 | Acme | 480
 INV-1044 | Acme | 480
-Returns both INV-1042 rows; INV-1044 stays hidden, because the same amount on a different invoice is not a duplicate.
-Reach for it before a payment run or at month-end: eyeballing 800 rows for repeated invoice-and-amount pairs is the hour this deletes.
-Checklist: grow all three ranges together or rows below 100 escape; amounts typed as text ("$480") never match 480, so clean them to numbers first; blank invoice rows are skipped, so fill them in or duplicates hide there; a genuine split payment with the same invoice and amount will flag too, so check its date before deleting.
+Returns both INV-1042 rows only; INV-1044 is the same amount on a different invoice, so it stays hidden.
+Reach for it before a payment run: scanning 800 rows by eye at five seconds a row is over an hour; this answers before the kettle boils.
+Checklist: grow all three ranges together or rows past 100 escape; amounts typed as text ("$480") never match 480, so convert them to numbers first; blank invoice rows are skipped, so fill them or duplicates hide there; a genuine split payment, same invoice and amount, flags too, so check its date before deleting.
 
 ## How it was chosen
 
